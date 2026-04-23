@@ -1,0 +1,25 @@
+:root {
+  --accent: #2a7de1;
+  --accent-soft: rgba(42, 125, 225, 0.12);
+  --danger: #e94560;
+  --bg-canvas: #eaecef;
+  --overlay-border: rgba(42, 125, 225, 0.55);
+  --overlay-bg: rgba(42, 125, 225, 0.10);
+  --overlay-selected-border: #e94560;
+  --overlay-selected-bg: rgba(233, 69, 96, 0.15);
+  --overlay-text: rgba(0, 0, 160, 0.9);
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0b0f17;
+  --overlay-bg: rgba(42, 125, 225, 0.18);
+  --overlay-text: rgba(120, 200, 255, 0.95);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-canvas: #0b0f17;
+    --overlay-bg: rgba(42, 125, 225, 0.18);
+    --overlay-text: rgba(120, 200, 255, 0.95);
+  }
+}

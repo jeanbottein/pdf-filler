@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Filler</title>
+  <link rel="stylesheet" href="assets/vendor/pico.min.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/editor.css">
+  <script src="assets/vendor/pdfjs/pdf.min.js"></script>
+  <script src="assets/vendor/pdf-lib.min.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <h1 class="title">PDF Filler</h1>
+
+  <label role="button" class="secondary" for="pdf-file">Upload PDF</label>
+  <input id="pdf-file" type="file" accept="application/pdf">
+
+  <label role="button" class="secondary" for="config-file">Import config</label>
+  <input id="config-file" type="file" accept="application/json">
+
+  <label role="button" class="secondary" for="data-file">Import data</label>
+  <input id="data-file" type="file" accept="application/json">
+
+  <button id="export-btn" class="secondary">Export config</button>
+  <button id="generate-btn">Generate PDF</button>
+  <button id="theme-btn" class="secondary" title="Toggle theme">Auto</button>
+</header>
+
+<main class="workspace">
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      Fields
+      <button id="add-field-btn" class="outline">+ Add</button>
+    </div>
+    <ul id="field-list"></ul>
+    <div id="props-panel">
+      <h3>— Select a field —</h3>
+    </div>
+  </aside>
+
+  <section class="stage">
+    <div class="stage-toolbar">
+      <span>Page:</span>
+      <div id="page-nav" class="page-nav"></div>
+      <div class="zoom">
+        <button id="zoom-out" class="outline">−</button>
+        <span id="zoom-label">100%</span>
+        <button id="zoom-in" class="outline">+</button>
+      </div>
+      <span id="status">Upload a PDF to begin.</span>
+    </div>
+    <div id="canvas-scroll">
+      <div id="page-wrap">
+        <canvas id="page-canvas"></canvas>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

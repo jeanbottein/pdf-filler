@@ -1,0 +1,39 @@
+.field-overlay {
+  position: absolute;
+  cursor: move;
+  border: 1px solid var(--overlay-border);
+  background: var(--overlay-bg);
+  border-radius: 2px;
+  display: flex; align-items: center; justify-content: flex-start;
+  overflow: hidden; pointer-events: all;
+  transition: background 120ms;
+}
+
+.field-overlay:hover {
+  border-color: var(--accent);
+}
+
+.field-overlay.selected {
+  border-color: var(--overlay-selected-border);
+  background: var(--overlay-selected-bg);
+  box-shadow: 0 0 0 1px var(--overlay-selected-border);
+  z-index: 100;
+}
+
+.field-overlay .label {
+  position: absolute; top: -16px; left: 0;
+  font-size: 10px; color: var(--danger);
+  font-family: var(--pico-font-family-monospace);
+  white-space: nowrap; pointer-events: none;
+  display: none;
+}
+
+.field-overlay:hover .label,
+.field-overlay.selected .label { display: block; }
+
+.field-overlay .preview {
+  color: var(--overlay-text);
+  white-space: nowrap; pointer-events: none;
+  padding-left: 1px;
+  font-family: Helvetica, Arial, sans-serif;
+}
